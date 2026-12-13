@@ -40,3 +40,11 @@ This repository powers the Nikki Dodge Photography website. Treat it as a lead-g
 - Reuse the real portfolio assets already in the repo.
 - Favor deleting dead template code over leaving unreachable placeholder files around.
 - When updating copy, optimize for trust, clarity, and booking intent.
+
+## Harvester administration and hosted email
+
+- This Mac has administrator access to the Harvester cluster through `~/.kube/local.yaml` (context `local`, API endpoint `https://lab.assessorly.com/k8s/clusters/local`). Use this existing access when investigating infrastructure or hosted email issues.
+- Use `KUBECONFIG=~/.kube/local.yaml kubectl ...`. If kubectl is unavailable, authenticated Kubernetes API requests using the local kubeconfig are also supported.
+- The mail server is the KubeVirt virtual machine `mailcow` in namespace `mailcow`. Check its run strategy, status, and associated service endpoints when mail is unavailable: `KUBECONFIG=~/.kube/local.yaml kubectl -n mailcow get vm,vmi,pods,svc,endpoints`.
+- Public mail host: `mail.miles.systems`; business address: `hello@nikkidodgephotography.com`. Check SMTP, IMAPS, and webmail as well as VM readiness; verify actual mailbox delivery before declaring an outage resolved.
+- Keep kubeconfig tokens, mailbox passwords, and other credentials out of repository files, commits, logs, and chat output. Document access paths only.
