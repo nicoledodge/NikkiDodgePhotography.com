@@ -21,6 +21,7 @@ import mediaLibrary from "./components/MediaLibrary/MediaLibrary";
 import { formatSessionName } from "./pages/Portfolio";
 const Admin = lazy(() => import("./pages/Admin"));
 import { SiteSettingsProvider } from "./site/SiteSettingsContext";
+import SessionReplay from "./site/SessionReplay";
 
 const AppLayout = () => {
   const location = useLocation();
@@ -129,6 +130,7 @@ const AppLayout = () => {
 const NikkiDodgePhotography = () => {
   return (
     <Router>
+      <SessionReplay />
       <SiteSettingsProvider>
         <AppLayout />
       </SiteSettingsProvider>

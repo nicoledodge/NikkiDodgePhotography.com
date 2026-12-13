@@ -48,3 +48,11 @@ This repository powers the Nikki Dodge Photography website. Treat it as a lead-g
 - The mail server is the KubeVirt virtual machine `mailcow` in namespace `mailcow`. Check its run strategy, status, and associated service endpoints when mail is unavailable: `KUBECONFIG=~/.kube/local.yaml kubectl -n mailcow get vm,vmi,pods,svc,endpoints`.
 - Public mail host: `mail.miles.systems`; business address: `hello@nikkidodgephotography.com`. Check SMTP, IMAPS, and webmail as well as VM readiness; verify actual mailbox delivery before declaring an outage resolved.
 - Keep kubeconfig tokens, mailbox passwords, and other credentials out of repository files, commits, logs, and chat output. Document access paths only.
+
+## OpenReplay session replay
+
+- Dashboard: `https://openreplay.assessorly.com`, project `Nikki Dodge Photography` (ID `3`). The backend runs in the `openreplay` namespace.
+- Tracking is configured in `src/site/SessionReplay.tsx`, inside the React router. The project key is a public browser identifier; administrator credentials must never be added to the frontend.
+- Only production visits on `nikkidodgephotography.com` and `www.nikkidodgephotography.com` are eligible. Local development and `/admin` pages are excluded. Honor Do Not Track and Global Privacy Control.
+- Keep input values ignored, editable DOM obscured, and network payload/header and console recording disabled. Do not identify visitors with inquiry form details.
+- Verify a real production visit reaches project 3 after changing the tracker; a successful website deployment alone does not prove recording works.
