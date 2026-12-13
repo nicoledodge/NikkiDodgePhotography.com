@@ -16,7 +16,9 @@ let recordingWanted = false;
 
 function updateRecording(publicPage: boolean) {
   recordingWanted =
-    import.meta.env.PROD &&
+    // Docker installs build dependencies with NODE_ENV=development; Vite's
+    // build mode still identifies the production bundle correctly.
+    import.meta.env.MODE === "production" &&
     PUBLIC_HOSTS.has(window.location.hostname) &&
     publicPage &&
     !(navigator as Navigator & { globalPrivacyControl?: boolean })
